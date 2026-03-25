@@ -9,7 +9,7 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.purple[100],
-     // --- BARRA DE NAVEGACIÓN INFERIOR ---
+
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.blue[900],
         selectedItemColor: Colors.white,
@@ -17,31 +17,35 @@ class LoginPage extends StatelessWidget {
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
-            label: "Inicio", // Te lleva a la Pantalla de Inicio (Celular)
+            label: "Inicio",
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.arrow_back),
-            label: "Regresar", // Regresa a la pantalla anterior
+            icon: Icon(Icons.person_add),
+            label: "Registro",
           ),
         ],
         onTap: (index) {
           if (index == 0) {
-            // Navega a la pantalla del celular (primera pantalla)
-            Navigator.pushNamed(context, '/login');
+            Navigator.pushNamed(context, '/home');
           } else if (index == 1) {
-            // Regresa a la pantalla anterior
-            Navigator.pop(context);
+            Navigator.pushNamed(context, '/registro');
           }
         },
       ),
+
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(25),
           child: Column(
             children: [
               const SizedBox(height: 20),
-              const Text("INICIA SESIÓN Ingrid Alvarado", style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.purple), textAlign: TextAlign.center),
+              const Text(
+                "INICIA SESIÓN",
+                style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.purple),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 30),
+
               TextField(
                 decoration: InputDecoration(
                   labelText: "Correo electrónico",
@@ -50,7 +54,9 @@ class LoginPage extends StatelessWidget {
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 ),
               ),
+
               const SizedBox(height: 20),
+
               TextField(
                 obscureText: true,
                 decoration: InputDecoration(
@@ -60,25 +66,25 @@ class LoginPage extends StatelessWidget {
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 ),
               ),
+
               const SizedBox(height: 15),
+
               ElevatedButton(
                 style: ElevatedButton.styleFrom(backgroundColor: Colors.purple),
-                onPressed: () => Navigator.pushNamed(context, "/home"), // Va al Inicio de la papelería
+                onPressed: () => Navigator.pushNamed(context, "/home"),
                 child: const Text("Iniciar Sesión", style: TextStyle(color: Colors.white)),
               ),
+
               const SizedBox(height: 10),
-              const Text("¿No tienes cuenta? Regístrate", style: TextStyle(color: Colors.purple)),
-              const SizedBox(height: 20),
-              Image.network(cometaImg, height: 150),
-              const SizedBox(height: 20),
-              Align(
-                alignment: Alignment.bottomRight,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.purple[900]),
-                  onPressed: () => Navigator.pushNamed(context, "/home"),
-                  child: const Text("Iniciar Sesión como Admin", style: TextStyle(color: Colors.white)),
-                ),
+
+              TextButton(
+                onPressed: () => Navigator.pushNamed(context, "/registro"),
+                child: const Text("¿No tienes cuenta? Regístrate", style: TextStyle(color: Colors.purple)),
               ),
+
+              const SizedBox(height: 20),
+
+              Image.network(cometaImg, height: 150),
             ],
           ),
         ),
